@@ -12,4 +12,17 @@ scrape_configs:
 
   - job_name: 'custom_python_app'
     static_configs:
-      - targets: ['<PYTHON_EC2_PRIVATE_IP>:8000']
+      - targets: ['<PYTHON_EC2_PRIVATE_IP>:5000']
+
+  - job_name: 'java_spring_boot'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['<TARGET_EC2_PRIVATE_IP>:6666']
+
+  - job_name: 'nodejs_app'
+    static_configs:
+      - targets: ['<TARGET_EC2_PRIVATE_IP>:8000']
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['<TARGET_EC2_PRIVATE_IP>:8080'] 
